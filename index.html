@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Apna Restaurant | Ghar Jaisa Khana | Order Online</title>
+<meta name="description" content="Apna Restaurant — Authentic home-style Indian food. Order online for delivery. Dal, Biryani, Curry, Tandoori & more. Fresh daily. Fast delivery.">
+<meta name="keywords" content="Apna Restaurant, Indian food delivery, home style food, order online, biryani, dal tadka, butter chicken, tandoori, ghar jaisa khana">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Apna Restaurant">
+<link rel="canonical" href="https://apnarestaurant.in">
+<meta property="og:title" content="Apna Restaurant | Ghar Jaisa Khana">
+<meta property="og:description" content="Authentic home-style Indian food delivered hot to your door.">
+<meta property="og:type" content="restaurant">
+<meta property="og:url" content="https://apnarestaurant.in">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Apna Restaurant",
+  "description": "Authentic home-style Indian cuisine — Ghar Jaisa Khana",
+  "telephone": "+91-7224074444",
+  "openingHours": "Mo-Su 10:00-23:00",
+  "servesCuisine": ["Indian","North Indian","Mughlai"],
+  "priceRange": "₹₹",
+  "hasMenu": "https://apnarestaurant.in/#menu",
+  "url": "https://apnarestaurant.in"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ── TOKENS ── */
+:root{
+  --ink:#0C0800;
+  --gold:#C8920A;
+  --gold-light:#F0B429;
+  --ember:#E85D04;
+  --cream:#FBF6EE;
+  --warm:#F5ECD8;
+  --card:#FFFCF6;
+  --muted:#7C6A52;
+  --border:#E4D5B8;
+  --green:#22A45D;
+  --wa:#25D366;
+  --r:16px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+/* ── LOADER ── */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  transition:opacity .5s .2s, visibility .5s .2s;
+}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none;}
+.l-logo{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:800;color:var(--gold);letter-spacing:2px;}
+.l-sub{color:rgba(255,255,255,.35);font-size:.8rem;letter-spacing:4px;text-transform:uppercase;}
+.l-bar{width:140px;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;margin-top:8px;}
+.l-fill{height:100%;background:var(--gold);animation:lfill 1.6s ease forwards;}
+@keyframes lfill{from{width:0}to{width:100%}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5vw;height:66px;
+  background:rgba(12,8,0,.93);backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(200,146,10,.18);
+}
+.nlogo{
+  font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:800;
+  color:var(--gold);text-decoration:none;line-height:1;
+}
+.nlogo small{display:block;font-family:'Outfit',sans-serif;font-size:.65rem;font-weight:400;letter-spacing:3px;color:rgba(255,255,255,.35);margin-top:-2px;}
+.nlinks{display:flex;gap:2rem;}
+.nlinks a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;}
+.nlinks a:hover{color:var(--gold);}
+.nbtn{
+  background:var(--ember);color:#fff;border:none;
+  padding:9px 20px;border-radius:50px;font-weight:600;font-size:.85rem;
+  cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;
+}
+.nbtn:hover{background:#c44e00;transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;background:var(--ink);
+  display:flex;align-items:center;padding:90px 5vw 60px;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 65% 35%,rgba(232,93,4,.16) 0%,transparent 55%),
+    radial-gradient(ellipse at 20% 75%,rgba(200,146,10,.1) 0%,transparent 50%);
+}
+.hero-content{position:relative;max-width:620px;}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(200,146,10,.1);border:1px solid rgba(200,146,10,.28);
+  color:var(--gold);padding:6px 16px;border-radius:50px;
+  font-size:.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:1.6rem;
+  animation:up .7s ease .1s both;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.8rem,10vw,7.5rem);
+  font-weight:800;line-height:.92;color:#fff;
+  margin-bottom:1.4rem;
+  animation:up .7s ease .25s both;
+}
+.hero h1 em{
+  font-style:italic;color:transparent;
+  -webkit-text-stroke:1.5px var(--gold);
+}
+.hero-desc{
+  color:rgba(255,255,255,.5);font-size:1rem;line-height:1.75;
+  max-width:460px;margin-bottom:2.2rem;
+  animation:up .7s ease .4s both;
+}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;animation:up .7s ease .55s both;}
+.btn-main{
+  background:linear-gradient(135deg,var(--ember),#ff6b35);
+  color:#fff;padding:13px 28px;border-radius:50px;
+  font-weight:700;font-size:.95rem;text-decoration:none;border:none;
+  cursor:pointer;font-family:'Outfit',sans-serif;
+  box-shadow:0 8px 28px rgba(232,93,4,.38);
+  transition:all .25s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-main:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(232,93,4,.48);}
+.btn-line{
+  border:1.5px solid rgba(255,255,255,.22);color:#fff;
+  padding:13px 28px;border-radius:50px;font-weight:500;
+  font-size:.95rem;text-decoration:none;transition:all .2s;
+}
+.btn-line:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:3.5rem;
+  animation:up .7s ease .7s both;
+}
+.hstat-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold);}
+.hstat-l{color:rgba(255,255,255,.38);font-size:.72rem;letter-spacing:1px;margin-top:1px;}
+
+/* floating cards right side */
+.hero-right{
+  position:absolute;right:4vw;top:50%;transform:translateY(-50%);
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  animation:up .7s ease .6s both;
+}
+@media(max-width:900px){.hero-right{display:none;}.hero{text-align:center;justify-content:center;}.hero-btns,.hero-stats{justify-content:center;}}
+.fcard{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;padding:1.2rem 1rem;text-align:center;
+  backdrop-filter:blur(10px);
+}
+.fcard:nth-child(even){transform:translateY(24px);}
+.fcard-e{font-size:2.8rem;margin-bottom:.4rem;}
+.fcard-n{color:rgba(255,255,255,.65);font-size:.75rem;font-weight:500;}
+.fcard-p{color:var(--gold);font-size:.85rem;font-weight:700;margin-top:2px;}
+
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TICKER ── */
+.ticker{background:var(--gold);padding:11px 0;overflow:hidden;display:flex;}
+.ticker-inner{display:flex;gap:0;white-space:nowrap;animation:tick 22s linear infinite;}
+.ticker-inner span{
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;
+  color:var(--ink);padding:0 28px;
+}
+.ticker-sep{color:rgba(0,0,0,.25);}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION HEADER ── */
+.stag{font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ember);margin-bottom:.4rem;}
+.stitle{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.05;margin-bottom:.8rem;}
+.sdesc{color:var(--muted);font-size:.93rem;line-height:1.75;max-width:500px;}
+
+/* ── MENU ── */
+#menu{padding:80px 5vw;background:var(--cream);}
+.menu-hd{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem;}
+.tab{
+  padding:7px 18px;border-radius:50px;border:1.5px solid var(--border);
+  background:transparent;color:var(--muted);font-weight:600;font-size:.83rem;
+  cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;
+}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff;}
+
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem;}
+
+.mc{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  overflow:hidden;transition:all .25s;position:relative;
+}
+.mc:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(0,0,0,.09);}
+.mc-top{
+  height:172px;display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;
+}
+.mc-top.v{background:linear-gradient(135deg,#e8f5e9,#f0f9f0);}
+.mc-top.n{background:linear-gradient(135deg,#fce4ec,#fff3e0);}
+.vbadge{
+  position:absolute;top:10px;right:10px;
+  font-size:.65rem;font-weight:700;padding:3px 9px;border-radius:50px;border:1.5px solid;
+}
+.vbadge.v{color:#22A45D;border-color:#22A45D;background:#e6f7ee;}
+.vbadge.n{color:#c0392b;border-color:#c0392b;background:#fdecea;}
+.bstag{
+  position:absolute;top:10px;left:10px;
+  background:var(--gold);color:#fff;
+  font-size:.62rem;font-weight:700;padding:3px 9px;border-radius:50px;
+}
+.mc-body{padding:1.1rem;}
+.mc-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;margin-bottom:.25rem;}
+.mc-desc{color:var(--muted);font-size:.8rem;line-height:1.55;margin-bottom:.9rem;}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;}
+.mc-price{font-weight:700;font-size:1.05rem;}
+.addbtn{
+  background:var(--ink);color:#fff;border:none;
+  padding:8px 18px;border-radius:50px;font-weight:600;font-size:.82rem;
+  cursor:pointer;transition:all .2s;font-family:'Outfit',sans-serif;
+}
+.addbtn:hover{background:var(--ember);}
+
+/* ── WHY US ── */
+#why{
+  padding:80px 5vw;background:var(--ink);color:#fff;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+@media(max-width:768px){#why{grid-template-columns:1fr;gap:2.5rem;}}
+.why-visual{
+  background:linear-gradient(135deg,rgba(200,146,10,.12),rgba(232,93,4,.08));
+  border:1px solid rgba(200,146,10,.18);border-radius:24px;
+  height:400px;display:flex;align-items:center;justify-content:center;font-size:9rem;
+}
+.why-stitle{color:#fff;}
+.why-sdesc{color:rgba(255,255,255,.5);max-width:100%;}
+.wfeats{display:flex;flex-direction:column;gap:1.2rem;margin-top:2rem;}
+.wfeat{display:flex;gap:1rem;align-items:flex-start;}
+.wfeat-ic{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  background:rgba(200,146,10,.1);border:1px solid rgba(200,146,10,.2);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.wfeat-tx h4{font-weight:600;margin-bottom:2px;}
+.wfeat-tx p{color:rgba(255,255,255,.4);font-size:.82rem;line-height:1.5;}
+
+/* ── TRACKING ── */
+#tracking{padding:80px 5vw;background:var(--warm);}
+.trk-wrap{max-width:680px;margin:0 auto;text-align:center;}
+.trk-wrap .sdesc{margin:0 auto;}
+.trk-box{
+  background:#fff;border:1px solid var(--border);border-radius:22px;
+  padding:2rem;margin-top:2.2rem;text-align:left;
+}
+.trk-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;}
+.trk-hd-left h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;}
+.trk-hd-left p{color:var(--muted);font-size:.82rem;margin-top:2px;}
+.demo-btn{
+  background:var(--ember);color:#fff;border:none;
+  padding:9px 20px;border-radius:50px;font-weight:600;font-size:.82rem;
+  cursor:pointer;font-family:'Outfit',sans-serif;transition:all .2s;
+}
+.demo-btn:hover{background:#c44e00;}
+
+.tsteps{display:flex;flex-direction:column;position:relative;}
+.tstep{display:flex;gap:1rem;align-items:flex-start;padding-bottom:1.6rem;position:relative;}
+.tstep:last-child{padding-bottom:0;}
+.tstep::before{
+  content:'';position:absolute;left:17px;top:38px;bottom:0;
+  width:2px;background:var(--border);z-index:0;
+}
+.tstep:last-child::before{display:none;}
+.ts-ic{
+  width:36px;height:36px;border-radius:50%;border:2px solid var(--border);
+  background:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;flex-shrink:0;z-index:1;position:relative;transition:all .3s;
+}
+.tstep.done .ts-ic{background:var(--green);border-color:var(--green);color:#fff;}
+.tstep.active .ts-ic{background:var(--ember);border-color:var(--ember);color:#fff;animation:ping 1.4s ease infinite;}
+@keyframes ping{0%,100%{box-shadow:0 0 0 0 rgba(232,93,4,.4)}50%{box-shadow:0 0 0 8px rgba(232,93,4,0)}}
+.ts-info h4{font-weight:600;font-size:.9rem;}
+.ts-info p{color:var(--muted);font-size:.78rem;margin-top:1px;}
+.ts-time{margin-left:auto;font-size:.75rem;color:var(--muted);white-space:nowrap;padding-top:3px;}
+
+.wa-note{
+  background:rgba(37,211,102,.07);border:1px solid rgba(37,211,102,.2);
+  border-radius:12px;padding:.9rem 1.1rem;margin-top:1.4rem;
+  display:flex;gap:.8rem;align-items:flex-start;
+}
+.wa-note-ic{font-size:1.4rem;flex-shrink:0;}
+.wa-note p{font-size:.82rem;color:var(--muted);line-height:1.55;}
+.wa-note strong{color:var(--ink);}
+
+/* ── CONTACT ── */
+#contact{padding:80px 5vw;background:var(--cream);}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+@media(max-width:768px){.cgrid{grid-template-columns:1fr;gap:2rem;}}
+.clist{display:flex;flex-direction:column;gap:1.3rem;margin-top:1.5rem;}
+.citem{display:flex;gap:.9rem;align-items:flex-start;}
+.cic{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  background:var(--warm);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.ctx h4{font-weight:600;font-size:.9rem;margin-bottom:1px;}
+.ctx p{color:var(--muted);font-size:.85rem;line-height:1.5;}
+.mapbox{
+  background:linear-gradient(135deg,var(--warm),#ede0c8);
+  border:1px solid var(--border);border-radius:18px;height:300px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.8rem;color:var(--muted);text-align:center;padding:2rem;
+}
+.mapbox .mic{font-size:3rem;}
+.mapbox p{font-size:.82rem;line-height:1.6;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;padding:2.5rem 5vw;}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:800;color:var(--gold);margin-bottom:.4rem;}
+footer p{font-size:.8rem;line-height:1.8;}
+footer a{color:var(--gold);text-decoration:none;}
+
+/* ── CART FAB ── */
+.cfab{
+  position:fixed;bottom:1.8rem;right:1.8rem;z-index:400;
+  background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.1);
+  border-radius:50px;padding:12px 20px;
+  font-weight:700;font-size:.88rem;cursor:pointer;
+  display:none;align-items:center;gap:10px;
+  box-shadow:0 8px 28px rgba(0,0,0,.28);
+  transition:transform .2s;font-family:'Outfit',sans-serif;
+}
+.cfab:hover{transform:scale(1.04);}
+.cfab.on{display:flex;}
+.cbadge{
+  background:var(--ember);color:#fff;border-radius:50%;
+  width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+  font-size:.7rem;font-weight:800;
+}
+
+/* ── OVERLAY ── */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:600;backdrop-filter:blur(5px);}
+.ov.on{display:block;}
+
+/* ── CART SIDEBAR ── */
+.cs{
+  position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);
+  background:var(--cream);z-index:700;
+  display:flex;flex-direction:column;
+  transform:translateX(110%);transition:transform .32s cubic-bezier(.4,0,.2,1);
+  box-shadow:-10px 0 44px rgba(0,0,0,.18);
+}
+.cs.on{transform:translateX(0);}
+
+.cs-head{
+  padding:1.3rem 1.5rem;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.cs-head h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;}
+.cs-x{background:none;border:none;color:rgba(255,255,255,.5);font-size:1.4rem;cursor:pointer;line-height:1;}
+.cs-x:hover{color:#fff;}
+
+.cs-body{flex:1;overflow-y:auto;padding:1.2rem 1.5rem;}
+.empty-msg{text-align:center;color:var(--muted);margin-top:2.5rem;line-height:1.7;}
+.empty-msg .ei{font-size:3rem;display:block;margin-bottom:.8rem;}
+
+.ci{display:flex;gap:.9rem;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--border);}
+.ci-e{font-size:2rem;flex-shrink:0;}
+.ci-inf{flex:1;}
+.ci-n{font-weight:600;font-size:.9rem;}
+.ci-p{color:var(--muted);font-size:.8rem;margin-top:1px;}
+.ci-ctrl{display:flex;align-items:center;gap:.4rem;}
+.qb{
+  width:28px;height:28px;border-radius:50%;border:1.5px solid var(--border);
+  background:none;cursor:pointer;font-size:.95rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.qb:hover{border-color:var(--ember);color:var(--ember);}
+.qn{font-weight:700;min-width:18px;text-align:center;font-size:.9rem;}
+
+.cs-foot{
+  padding:1.2rem 1.5rem;border-top:2px solid var(--border);
+  background:#fff;flex-shrink:0;
+  overflow-y:auto;max-height:60vh;
+}
+.ctotal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--border);}
+.ctotal-row span:first-child{color:var(--muted);font-size:.88rem;}
+.ctotal-row span:last-child{font-weight:700;font-size:1.05rem;}
+
+/* step tabs */
+.stabs{display:flex;gap:0;background:var(--warm);border-radius:10px;padding:3px;margin-bottom:1rem;}
+.stab{flex:1;text-align:center;padding:7px 4px;border-radius:7px;font-size:.75rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;}
+.stab.on{background:var(--ink);color:#fff;}
+
+.fsec{display:none;}
+.fsec.on{display:block;}
+
+/* form inputs */
+.fl{font-size:.75rem;font-weight:600;color:var(--muted);display:block;margin-bottom:3px;}
+.fi{
+  width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:9px;
+  font-family:'Outfit',sans-serif;font-size:.88rem;background:var(--cream);
+  outline:none;transition:border .2s;margin-bottom:.65rem;color:var(--ink);
+}
+.fi:focus{border-color:var(--ember);}
+.fsel{
+  width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:9px;
+  font-family:'Outfit',sans-serif;font-size:.88rem;background:var(--cream);
+  outline:none;margin-bottom:.65rem;cursor:pointer;color:var(--ink);
+}
+.grow2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+
+.btn-nxt{
+  width:100%;background:var(--ink);color:#fff;border:none;
+  padding:12px;border-radius:10px;font-weight:700;font-size:.9rem;
+  cursor:pointer;font-family:'Outfit',sans-serif;transition:background .2s;margin-top:.3rem;
+}
+.btn-nxt:hover{background:var(--ember);}
+.btn-back{background:transparent;color:var(--muted);border:1.5px solid var(--border);}
+.btn-back:hover{background:var(--warm);color:var(--ink);}
+
+/* summary box */
+.sbox{
+  background:var(--warm);border-radius:11px;padding:1rem;
+  margin-bottom:.9rem;font-size:.82rem;line-height:1.75;color:var(--ink);
+}
+
+/* whatsapp btn */
+.btn-wa{
+  width:100%;background:var(--wa);color:#fff;border:none;
+  padding:13px;border-radius:11px;font-weight:700;font-size:.95rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;
+  font-family:'Outfit',sans-serif;transition:background .2s;
+  box-shadow:0 4px 18px rgba(37,211,102,.32);margin-top:.4rem;
+}
+.btn-wa:hover{background:#1bae50;}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:1.8rem;left:50%;transform:translateX(-50%) translateY(90px);
+  background:var(--ink);color:#fff;padding:10px 22px;border-radius:50px;
+  font-weight:600;font-size:.83rem;z-index:900;
+  transition:transform .28s ease;white-space:nowrap;
+  box-shadow:0 6px 24px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);
+}
+.toast.on{transform:translateX(-50%) translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  nav{padding:0 4vw;}
+  .nlinks{display:none;}
+  .hero{padding:84px 5vw 50px;}
+  .hero-stats{gap:1.5rem;}
+  #menu,#why,#tracking,#contact{padding:60px 4vw;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="l-logo">अपना</div>
+  <div class="l-sub">Restaurant</div>
+  <div class="l-bar"><div class="l-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nlogo">अपना<small>RESTAURANT</small></a>
+  <div class="nlinks">
+    <a href="#menu">Menu</a>
+    <a href="#tracking">Track Order</a>
+    <a href="#why">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nbtn" onclick="goTo('#menu')">Order Now 🍽️</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-pill">🏠 Ghar Jaisa Khana</div>
+    <h1>अपना<br><em>Restaurant</em></h1>
+    <p class="hero-desc">Real food from a real kitchen. No shortcuts, no frozen packets — just honest, home-style Indian cooking that makes you feel at home.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-main">🍽️ View Menu & Order</a>
+      <a href="#why" class="btn-line">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hstat-n">100%</div><div class="hstat-l">Fresh Daily</div></div>
+      <div><div class="hstat-n">30 Min</div><div class="hstat-l">Delivery</div></div>
+      <div><div class="hstat-n">4.8 ★</div><div class="hstat-l">Rating</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="fcard"><div class="fcard-e">🍛</div><div class="fcard-n">Dal Makhani</div><div class="fcard-p">₹249</div></div>
+    <div class="fcard"><div class="fcard-e">🍗</div><div class="fcard-n">Butter Chicken</div><div class="fcard-p">₹329</div></div>
+    <div class="fcard"><div class="fcard-e">🫕</div><div class="fcard-n">Dum Biryani</div><div class="fcard-p">₹359</div></div>
+    <div class="fcard"><div class="fcard-e">🧄</div><div class="fcard-n">Garlic Naan</div><div class="fcard-p">₹55</div></div>
+  </div>
+</section>
+
+<!-- ORDER PLATFORMS -->
+<section id="platforms" style="background:#fff;padding:28px 5vw;border-bottom:1px solid var(--border);">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;max-width:900px;margin:0 auto;">
+    <div>
+      <div style="font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px;">Also Order On</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;">Your Favourite Platforms</div>
+    </div>
+    <div style="display:flex;gap:.8rem;flex-wrap:wrap;">
+      <!-- Zomato -->
+      <a href="https://www.zomato.com" target="_blank" rel="noopener"
+        style="display:inline-flex;align-items:center;gap:10px;padding:12px 22px;
+        border-radius:50px;text-decoration:none;font-weight:700;font-size:.9rem;
+        background:#E23744;color:#fff;transition:all .2s;box-shadow:0 4px 16px rgba(226,55,68,.25);"
+        onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(226,55,68,.38)'"
+        onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(226,55,68,.25)'">
+        <svg width="20" height="20" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="white"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="18" fill="#E23744" font-weight="bold">Z</text></svg>
+        Order on Zomato
+      </a>
+      <!-- Swiggy -->
+      <a href="https://www.swiggy.com" target="_blank" rel="noopener"
+        style="display:inline-flex;align-items:center;gap:10px;padding:12px 22px;
+        border-radius:50px;text-decoration:none;font-weight:700;font-size:.9rem;
+        background:#FF5200;color:#fff;transition:all .2s;box-shadow:0 4px 16px rgba(255,82,0,.25);"
+        onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(255,82,0,.38)'"
+        onmouseout="this.style.transform='';this.style.boxShadow='0 4px 16px rgba(255,82,0,.25)'">
+        <svg width="20" height="20" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="white"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="18" fill="#FF5200" font-weight="bold">S</text></svg>
+        Order on Swiggy
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Dal Tadka 🍲</span><span class="ticker-sep">·</span>
+    <span>Butter Chicken 🍗</span><span class="ticker-sep">·</span>
+    <span>Dum Biryani 🫕</span><span class="ticker-sep">·</span>
+    <span>Paneer Tikka 🧀</span><span class="ticker-sep">·</span>
+    <span>Garlic Naan 🧄</span><span class="ticker-sep">·</span>
+    <span>Malai Kofta 🥘</span><span class="ticker-sep">·</span>
+    <span>Mango Lassi 🥭</span><span class="ticker-sep">·</span>
+    <span>Gulab Jamun 🍮</span><span class="ticker-sep">·</span>
+    <span>Seekh Kebab 🍢</span><span class="ticker-sep">·</span>
+    <span>Chole Bhature 🫔</span><span class="ticker-sep">·</span>
+    <span>Dal Tadka 🍲</span><span class="ticker-sep">·</span>
+    <span>Butter Chicken 🍗</span><span class="ticker-sep">·</span>
+    <span>Dum Biryani 🫕</span><span class="ticker-sep">·</span>
+    <span>Paneer Tikka 🧀</span><span class="ticker-sep">·</span>
+    <span>Garlic Naan 🧄</span><span class="ticker-sep">·</span>
+    <span>Malai Kofta 🥘</span><span class="ticker-sep">·</span>
+    <span>Mango Lassi 🥭</span><span class="ticker-sep">·</span>
+    <span>Gulab Jamun 🍮</span><span class="ticker-sep">·</span>
+    <span>Seekh Kebab 🍢</span><span class="ticker-sep">·</span>
+    <span>Chole Bhature 🫔</span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-hd">
+    <div>
+      <div class="stag">Fresh Today</div>
+      <h2 class="stitle">Our Menu</h2>
+      <p class="sdesc">Cooked fresh every morning. Served with love, every time.</p>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="filterMenu('all',this)">🍽️ All</button>
+    <button class="tab" onclick="filterMenu('starters',this)">🥗 Starters</button>
+    <button class="tab" onclick="filterMenu('mains',this)">🍛 Main Course</button>
+    <button class="tab" onclick="filterMenu('breads',this)">🫓 Breads</button>
+    <button class="tab" onclick="filterMenu('biryani',this)">🫕 Biryani</button>
+    <button class="tab" onclick="filterMenu('desserts',this)">🍮 Desserts</button>
+    <button class="tab" onclick="filterMenu('drinks',this)">🥭 Drinks</button>
+  </div>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="why">
+  <div class="why-visual">🍲</div>
+  <div>
+    <div class="stag" style="color:var(--gold)">Who We Are</div>
+    <h2 class="stitle why-stitle">Cooked With Love,<br>Served With Pride</h2>
+    <p class="sdesc why-sdesc">अपना Restaurant was built on one simple idea — food that feels like home. Every curry, every roti, every biryani is made the way your family would make it. No fancy tricks, just honest cooking.</p>
+    <div class="wfeats">
+      <div class="wfeat"><div class="wfeat-ic">🌿</div><div class="wfeat-tx"><h4>Fresh Every Day</h4><p>No frozen food. Everything cooked fresh each morning from scratch.</p></div></div>
+      <div class="wfeat"><div class="wfeat-ic">🔥</div><div class="wfeat-tx"><h4>Original Recipes</h4><p>Our masalas are handmade. No store-bought shortcuts, ever.</p></div></div>
+      <div class="wfeat"><div class="wfeat-ic">⚡</div><div class="wfeat-tx"><h4>30 Minute Delivery</h4><p>Hot food at your door fast. We don't believe in cold deliveries.</p></div></div>
+      <div class="wfeat"><div class="wfeat-ic">📲</div><div class="wfeat-tx"><h4>WhatsApp Order Tracking</h4><p>Live updates at every step — right on your WhatsApp. No app needed.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking">
+  <div class="trk-wrap">
+    <div class="stag">Live Updates</div>
+    <h2 class="stitle">Order Tracking</h2>
+    <p class="sdesc">After ordering, you get real-time WhatsApp updates at every step. No app, no login needed.</p>
+    <div class="trk-box">
+      <div class="trk-hd">
+        <div class="trk-hd-left">
+          <h3>How WhatsApp Tracking Works</h3>
+          <p>You'll receive a message at each step below</p>
+        </div>
+        <button class="demo-btn" onclick="runDemo()">▶ See Demo</button>
+      </div>
+      <div class="tsteps">
+        <div class="tstep" id="ts1"><div class="ts-ic">📋</div><div class="ts-info"><h4>Order Received</h4><p>We got your order and it's being reviewed</p></div><div class="ts-time" id="tt1">--:--</div></div>
+        <div class="tstep" id="ts2"><div class="ts-ic">✅</div><div class="ts-info"><h4>Order Confirmed</h4><p>Kitchen has accepted your order</p></div><div class="ts-time" id="tt2">--:--</div></div>
+        <div class="tstep" id="ts3"><div class="ts-ic">👨‍🍳</div><div class="ts-info"><h4>Being Prepared</h4><p>Chef is cooking your food fresh right now</p></div><div class="ts-time" id="tt3">--:--</div></div>
+        <div class="tstep" id="ts4"><div class="ts-ic">🚴</div><div class="ts-info"><h4>Out for Delivery</h4><p>Rider is on the way to your address</p></div><div class="ts-time" id="tt4">--:--</div></div>
+        <div class="tstep" id="ts5"><div class="ts-ic">🎉</div><div class="ts-info"><h4>Delivered!</h4><p>Enjoy your meal! Don't forget to rate us on Google 😊</p></div><div class="ts-time" id="tt5">--:--</div></div>
+      </div>
+      <div class="wa-note">
+        <div class="wa-note-ic">📲</div>
+        <p><strong>WhatsApp updates are automatic.</strong> When you order through this website, you receive a WhatsApp message at every step — confirmed, cooking, out for delivery, and delivered. No app needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="cgrid">
+    <div>
+      <div class="stag">Find Us</div>
+      <h2 class="stitle">Visit or Call Us</h2>
+      <div class="clist">
+        <div class="citem"><div class="cic">📍</div><div class="ctx"><h4>Address</h4><p>12, Main Market Road<br>Your City — 000000</p></div></div>
+        <div class="citem"><div class="cic">📞</div><div class="ctx"><h4>Phone & WhatsApp</h4><p>+91 72240 74444</p></div></div>
+        <div class="citem"><div class="cic">🕐</div><div class="ctx"><h4>Open Hours</h4><p>Every Day · 10:00 AM – 11:00 PM</p></div></div>
+        <div class="citem"><div class="cic">🛵</div><div class="ctx"><h4>Delivery</h4><p>Within 5–7 km · Free above ₹300</p></div></div>
+      </div>
+    </div>
+    <div class="mapbox">
+      <div class="mic">🗺️</div>
+      <p>Add your <strong>Google Maps embed</strong> here after deployment. Takes 2 minutes to set up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">अपना</div>
+  <p>© 2024 Apna Restaurant · All Rights Reserved</p>
+  <p><a href="#menu">Order Online</a> · <a href="#tracking">Track Order</a> · <a href="#contact">Contact</a></p>
+</footer>
+
+<!-- CART FAB -->
+<button class="cfab" id="cfab" onclick="openCart()">
+  🛒 Cart <span class="cbadge" id="cbadge">0</span>
+</button>
+
+<!-- OVERLAY -->
+<div class="ov" id="ov" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cs" id="cs">
+  <div class="cs-head">
+    <h3>Your Order 🛒</h3>
+    <button class="cs-x" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cs-body" id="csbody"></div>
+  <div class="cs-foot" id="csfoot" style="display:none">
+    <div class="ctotal-row">
+      <span>Order Total</span>
+      <span id="ctotal">₹0</span>
+    </div>
+    <div class="stabs">
+      <div class="stab on" id="stab1">1. Review</div>
+      <div class="stab" id="stab2">2. Details</div>
+      <div class="stab" id="stab3">3. Confirm</div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="fsec on" id="fs1">
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:.9rem;">Check your items above then proceed to fill your details.</p>
+      <button class="btn-nxt" onclick="goStep(2)">Next: Add Your Details →</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="fsec" id="fs2">
+      <label class="fl">Your Name *</label>
+      <input class="fi" id="fn" placeholder="Raj Kumar" type="text">
+      <label class="fl">WhatsApp Number * (for tracking updates)</label>
+      <input class="fi" id="fp" placeholder="+91 98765 43210" type="tel">
+      <label class="fl">Delivery Address *</label>
+      <input class="fi" id="fa" placeholder="Flat no, Building, Street, City">
+      <label class="fl">Order Type</label>
+      <select class="fsel" id="ft">
+        <option value="delivery">🛵 Home Delivery</option>
+        <option value="pickup">🏃 Self Pickup</option>
+        <option value="dinein">🍽️ Dine In</option>
+      </select>
+      <label class="fl">Special Instructions (optional)</label>
+      <input class="fi" id="fnote" placeholder="Less spicy, extra roti, no onion...">
+      <label class="fl">Payment Method *</label>
+      <div style="display:flex;gap:.6rem;margin-bottom:.75rem;">
+        <div id="pay-cod" onclick="selectPay('cod')"
+          style="flex:1;padding:10px 8px;border-radius:11px;border:2px solid var(--border);text-align:center;cursor:pointer;transition:all .2s;font-size:.82rem;font-weight:600;">
+          💵 Cash on Delivery
+        </div>
+        <div id="pay-online" onclick="selectPay('online')"
+          style="flex:1;padding:10px 8px;border-radius:11px;border:2px solid var(--border);text-align:center;cursor:pointer;transition:all .2s;font-size:.82rem;font-weight:600;">
+          📲 Online Payment
+        </div>
+      </div>
+      <div id="upi-note" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:.75rem 1rem;font-size:.8rem;color:#166534;margin-bottom:.7rem;line-height:1.6;">
+        📲 <strong>UPI / QR payment link will be sent on WhatsApp</strong> after order confirmation. Pay before delivery.
+      </div>
+      <div class="grow2">
+        <button class="btn-nxt btn-back" onclick="goStep(1)">← Back</button>
+        <button class="btn-nxt" onclick="goStep(3)">Review →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="fsec" id="fs3">
+      <div class="sbox" id="sbox"></div>
+      <p style="font-size:.78rem;color:var(--muted);margin-bottom:.7rem;">📲 Tap below — WhatsApp will open. Just send the message and your order is placed!</p>
+      <button class="btn-wa" onclick="placeOrder()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Confirm Order on WhatsApp
+      </button>
+      <button class="btn-nxt btn-back" style="margin-top:.5rem" onclick="goStep(2)">← Edit Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">Added!</div>
+
+<script>
+// ── OWNER WHATSAPP ──
+const OWNER = "917224074444";
+
+// ── MENU DATA ──
+const MENU = [
+  // STARTERS
+  {id:1,n:"Paneer Tikka",d:"Marinated cottage cheese grilled in tandoor with capsicum & onions. Served with mint chutney.",p:269,c:"starters",e:"🧀",t:"v",b:true},
+  {id:2,n:"Chicken 65",d:"Crispy deep-fried chicken with curry leaves, ginger & aromatic spices.",p:299,c:"starters",e:"🍗",t:"n",b:true},
+  {id:3,n:"Veg Seekh Kebab",d:"Minced vegetable kebabs with fresh herbs, roasted on skewers.",p:239,c:"starters",e:"🥒",t:"v"},
+  {id:4,n:"Mutton Seekh Kebab",d:"Juicy minced mutton kebabs with hand-ground spices, grilled perfectly.",p:369,c:"starters",e:"🍢",t:"n"},
+  {id:5,n:"Aloo Tikki Chaat",d:"Crispy potato patties with yogurt, tamarind chutney & crunchy sev.",p:149,c:"starters",e:"🥔",t:"v"},
+  // MAINS
+  {id:6,n:"Dal Makhani",d:"Slow-cooked overnight black lentils with butter, cream & hand-ground spices.",p:249,c:"mains",e:"🍲",t:"v",b:true},
+  {id:7,n:"Butter Chicken",d:"Tender chicken in a velvety tomato-cream sauce with fenugreek.",p:329,c:"mains",e:"🍛",t:"n",b:true},
+  {id:8,n:"Palak Paneer",d:"Fresh spinach purée with soft cottage cheese & garam masala.",p:279,c:"mains",e:"🥬",t:"v"},
+  {id:9,n:"Malai Kofta",d:"Soft paneer & potato dumplings in a rich mildly spiced cream gravy.",p:299,c:"mains",e:"🥘",t:"v"},
+  {id:10,n:"Mutton Rogan Josh",d:"Kashmiri-style slow-braised mutton with aromatic whole spices.",p:429,c:"mains",e:"🥩",t:"n"},
+  {id:11,n:"Chole Masala",d:"Hearty chickpea curry with whole spices, amchur & slow-roasted onion masala.",p:229,c:"mains",e:"🫘",t:"v"},
+  {id:12,n:"Chicken Karahi",d:"Boneless chicken in a wok with tomatoes, capsicum & fresh ground spices.",p:349,c:"mains",e:"🍳",t:"n"},
+  // BREADS
+  {id:13,n:"Butter Naan",d:"Soft leavened tandoor bread, finished with real butter.",p:45,c:"breads",e:"🫓",t:"v"},
+  {id:14,n:"Tandoori Roti",d:"Whole wheat bread baked in tandoor. Light, smoky, authentic.",p:25,c:"breads",e:"🫓",t:"v"},
+  {id:15,n:"Garlic Naan",d:"Naan topped with minced garlic, coriander & butter.",p:55,c:"breads",e:"🧄",t:"v",b:true},
+  {id:16,n:"Laccha Paratha",d:"Flaky multi-layered whole wheat paratha with a buttery finish.",p:55,c:"breads",e:"🫔",t:"v"},
+  // BIRYANI
+  {id:17,n:"Veg Dum Biryani",d:"Fragrant basmati with vegetables, saffron & caramelised onions.",p:299,c:"biryani",e:"🍚",t:"v"},
+  {id:18,n:"Chicken Dum Biryani",d:"Bone-in chicken marinated overnight, slow cooked dum-style.",p:369,c:"biryani",e:"🫕",t:"n",b:true},
+  {id:19,n:"Mutton Biryani",d:"Classic Hyderabadi dum biryani with tender slow-cooked mutton.",p:449,c:"biryani",e:"🍖",t:"n"},
+  {id:20,n:"Egg Biryani",d:"Spiced boiled eggs cooked into fragrant biryani with raita.",p:279,c:"biryani",e:"🥚",t:"n"},
+  // DESSERTS
+  {id:21,n:"Gulab Jamun",d:"Soft khoya dumplings soaked in rose-flavoured sugar syrup. Served warm.",p:99,c:"desserts",e:"🍮",t:"v",b:true},
+  {id:22,n:"Gajar Halwa",d:"Slow-cooked carrot pudding with ghee, milk & cardamom.",p:119,c:"desserts",e:"🥕",t:"v"},
+  {id:23,n:"Kulfi Falooda",d:"Traditional Indian ice cream with rose syrup, basil seeds & vermicelli.",p:139,c:"desserts",e:"🍦",t:"v"},
+  // DRINKS
+  {id:24,n:"Mango Lassi",d:"Thick creamy yogurt blended with sweet Alphonso mango pulp.",p:99,c:"drinks",e:"🥭",t:"v",b:true},
+  {id:25,n:"Masala Chai",d:"Spiced Indian tea brewed with ginger, cardamom & full-fat milk.",p:49,c:"drinks",e:"☕",t:"v"},
+  {id:26,n:"Sweet Lassi",d:"Classic chilled yogurt drink with sugar & a hint of rose water.",p:79,c:"drinks",e:"🥛",t:"v"},
+  {id:27,n:"Fresh Lime Soda",d:"Fizzy lime drink — sweet, salty or masala. You choose!",p:69,c:"drinks",e:"🍋",t:"v"},
+];
+
+let cart = {}, step = 1, payMethod = '';
+
+function selectPay(m){
+  payMethod = m;
+  document.getElementById('pay-cod').style.border = m==='cod' ? '2px solid var(--green)' : '2px solid var(--border)';
+  document.getElementById('pay-cod').style.background = m==='cod' ? '#f0fdf4' : '';
+  document.getElementById('pay-online').style.border = m==='online' ? '2px solid #2563eb' : '2px solid var(--border)';
+  document.getElementById('pay-online').style.background = m==='online' ? '#eff6ff' : '';
+  document.getElementById('upi-note').style.display = m==='online' ? 'block' : 'none';
+}
+
+// ── RENDER MENU ──
+function renderMenu(f){
+  const items = f==='all' ? MENU : MENU.filter(i=>i.c===f);
+  document.getElementById('mgrid').innerHTML = items.map(i=>`
+    <div class="mc">
+      <div class="mc-top ${i.t==='v'?'v':'n'}">
+        ${i.e}
+        <span class="vbadge ${i.t==='v'?'v':'n'}">${i.t==='v'?'🟢 Veg':'🔴 Non-Veg'}</span>
+        ${i.b?'<span class="bstag">⭐ Bestseller</span>':''}
+      </div>
+      <div class="mc-body">
+        <div class="mc-name">${i.n}</div>
+        <div class="mc-desc">${i.d}</div>
+        <div class="mc-foot">
+          <div class="mc-price">₹${i.p}</div>
+          <button class="addbtn" onclick="addItem(${i.id})">+ Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterMenu(f,btn){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderMenu(f);
+}
+
+// ── CART ──
+function addItem(id){
+  cart[id]=(cart[id]||0)+1;
+  refreshCart();
+  toast('Added to cart 🛒');
+}
+
+function changeQty(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0) delete cart[id];
+  refreshCart();
+}
+
+function refreshCart(){
+  const ids=Object.keys(cart).filter(id=>cart[id]>0);
+  const total=ids.reduce((s,id)=>s+MENU.find(i=>i.id==id).p*cart[id],0);
+  const count=ids.reduce((s,id)=>s+cart[id],0);
+
+  // FAB
+  document.getElementById('cbadge').textContent=count;
+  document.getElementById('cfab').classList.toggle('on',count>0);
+
+  // Body
+  const body=document.getElementById('csbody');
+  const foot=document.getElementById('csfoot');
+  if(!ids.length){
+    body.innerHTML='<p class="empty-msg"><span class="ei">🛒</span>Your cart is empty.<br>Add items from the menu!</p>';
+    foot.style.display='none';
+    return;
+  }
+  body.innerHTML=ids.map(id=>{
+    const item=MENU.find(i=>i.id==id);
+    return `<div class="ci">
+      <div class="ci-e">${item.e}</div>
+      <div class="ci-inf">
+        <div class="ci-n">${item.n}</div>
+        <div class="ci-p">₹${item.p} × ${cart[id]} = ₹${item.p*cart[id]}</div>
+      </div>
+      <div class="ci-ctrl">
+        <button class="qb" onclick="changeQty(${id},-1)">−</button>
+        <span class="qn">${cart[id]}</span>
+        <button class="qb" onclick="changeQty(${id},+1)">+</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('ctotal').textContent='₹'+total;
+  foot.style.display='block';
+  buildSummary();
+}
+
+function openCart(){
+  document.getElementById('cs').classList.add('on');
+  document.getElementById('ov').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeCart(){
+  document.getElementById('cs').classList.remove('on');
+  document.getElementById('ov').classList.remove('on');
+  document.body.style.overflow='';
+}
+
+function goStep(n){
+  if(n===3){
+    const name=document.getElementById('fn').value.trim();
+    const phone=document.getElementById('fp').value.trim();
+    const addr=document.getElementById('fa').value.trim();
+    if(!name||!phone||!addr){toast('⚠️ Fill name, phone & address');return;}
+    if(!payMethod){toast('⚠️ Select a payment method');return;}
+    buildSummary();
+  }
+  step=n;
+  [1,2,3].forEach(i=>{
+    document.getElementById('fs'+i).classList.toggle('on',i===n);
+    document.getElementById('stab'+i).classList.toggle('on',i===n);
+  });
+}
+
+function buildSummary(){
+  const ids=Object.keys(cart).filter(id=>cart[id]>0);
+  let total=0;
+  const lines=ids.map(id=>{
+    const item=MENU.find(i=>i.id==id);
+    const amt=item.p*cart[id];
+    total+=amt;
+    return `${item.e} ${item.n} × ${cart[id]} — ₹${amt}`;
+  }).join('<br>');
+  const name=document.getElementById('fn')?.value||'';
+  const phone=document.getElementById('fp')?.value||'';
+  const addr=document.getElementById('fa')?.value||'';
+  const ft=document.getElementById('ft');
+  const type=ft?ft.options[ft.selectedIndex].text:'';
+  const sbox=document.getElementById('sbox');
+  if(sbox) sbox.innerHTML=`<strong>📋 Order Summary</strong><br><br>${lines}<br><br><strong>💰 Total: ₹${total}</strong><br><br>👤 ${name} · 📞 ${phone}<br>📍 ${addr}<br>🏷️ ${type}<br>💳 ${payMethod==='cod'?'Cash on Delivery':'Online Payment (UPI link on WhatsApp)'}`;
+}
+
+function placeOrder(){
+  const ids=Object.keys(cart).filter(id=>cart[id]>0);
+  const name=document.getElementById('fn').value.trim();
+  const phone=document.getElementById('fp').value.trim();
+  const addr=document.getElementById('fa').value.trim();
+  const note=document.getElementById('fnote').value.trim();
+  const ft=document.getElementById('ft');
+  const type=ft.options[ft.selectedIndex].text;
+
+  let total=0;
+  const lines=ids.map(id=>{
+    const item=MENU.find(i=>i.id==id);
+    const amt=item.p*cart[id];
+    total+=amt;
+    return `• ${item.e} ${item.n} × ${cart[id]} = ₹${amt}`;
+  }).join('\n');
+
+  const now=new Date();
+  const time=now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  const date=now.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+
+  const msg=
+`🍽️ *NEW ORDER — अपना Restaurant*
+💳 *Payment:* ${payMethod==='cod'?'💵 Cash on Delivery':'📲 Online Payment (send UPI link to customer)'}
+━━━━━━━━━━━━━━━━━━
+
+👤 *Customer:* ${name}
+📞 *Phone / WhatsApp:* ${phone}
+📍 *Address:* ${addr}
+🏷️ *Order Type:* ${type}
+
+🛒 *Items Ordered:*
+${lines}
+
+💰 *Total: ₹${total}*
+${note?'\n📝 *Note:* '+note:''}
+━━━━━━━━━━━━━━━━━━
+⏰ ${date} at ${time}
+
+✅ *Please confirm this order and send tracking updates to the customer.*
+
+📲 *Tracking message to send customer:*
+"Hi ${name}! ✅ Your order at अपना Restaurant is confirmed. Total: ₹${total}. We'll keep you updated here on WhatsApp!"`;
+
+  window.open(`https://wa.me/${OWNER}?text=${encodeURIComponent(msg)}`,'_blank');
+
+  // Reset
+  cart={};
+  refreshCart();
+  closeCart();
+  goStep(1);
+  payMethod='';
+  selectPay('');
+  ['fn','fp','fa','fnote'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast('✅ Order sent to restaurant!');
+}
+
+// ── TRACKING DEMO ──
+let demoOn=false;
+function runDemo(){
+  if(demoOn)return;
+  demoOn=true;
+  for(let i=1;i<=5;i++){
+    document.getElementById('ts'+i).classList.remove('done','active');
+    document.getElementById('tt'+i).textContent='--:--';
+  }
+  const delays=[0,1600,3500,6200,9200];
+  const now=new Date();
+  delays.forEach((d,i)=>{
+    setTimeout(()=>{
+      for(let j=1;j<=i;j++){
+        document.getElementById('ts'+j).classList.remove('active');
+        document.getElementById('ts'+j).classList.add('done');
+      }
+      const s=document.getElementById('ts'+(i+1));
+      s.classList.add('active');
+      const t=new Date(now.getTime()+d);
+      document.getElementById('tt'+(i+1)).textContent=t.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+      if(i===4){setTimeout(()=>{s.classList.remove('active');s.classList.add('done');demoOn=false;},2200);}
+    },d);
+  });
+}
+
+// ── TOAST ──
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600);
+}
+
+// ── HELPERS ──
+function goTo(sel){document.querySelector(sel)?.scrollIntoView({behavior:'smooth'});}
+
+// ── LOADER ──
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('out'),1700));
+
+// ── INIT ──
+renderMenu('all');
+</script>
+</body>
+</html>
